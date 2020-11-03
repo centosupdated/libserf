@@ -77,7 +77,7 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 
 %changelog
 * Mon Aug 05 2019 Lubos Uhliarik <luhliari@redhat.com> - 1.3.9-9
-- Resolves: #1696354 - Ensure modular RPM upgrade path
+- Resolves: #1695587 - Ensure modular RPM upgrade path
 
 * Mon Jul 02 2018 Nils Philippsen <nils@redhat.com> - 1.3.9-8
 - use the Python 3 version of scons from Fedora 29 on
