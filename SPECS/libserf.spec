@@ -1,6 +1,6 @@
 Name:           libserf
 Version:        1.3.9
-Release:        25%{?dist}
+Release:        26%{?dist}
 Summary:        High-Performance Asynchronous HTTP Client Library
 License:        ASL 2.0
 URL:            http://serf.apache.org/
@@ -12,6 +12,9 @@ Patch0:         %{name}-norpath.patch
 Patch1:         %{name}-python3.patch
 Patch2:		%{name}-1.3.9-cmake.patch
 Patch3:         %{name}-1.3.9-errgetfunc.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2004714
+# Patch BIO to work with openssl 3
+Patch4:		%{name}-1.3.9-bio-ctrl.patch
 
 %description
 The serf library is a C-based HTTP client library built upon the Apache 
@@ -59,6 +62,10 @@ rm -rf %{buildroot}%{_datadir}
 %{_libdir}/pkgconfig/serf*.pc
 
 %changelog
+* Fri Sep 17 2021 Tomas Korbar <tkorbar@redhat.com> - 1.3.9-26
+- Fix BIO control function implementation
+- Resolves: rhbz#2004714
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.3.9-25
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
